@@ -1,0 +1,1 @@
+export async function resolve(s, c, next){ if (s==='three') return { url:new URL('./three-stub.mjs', import.meta.url).href, shortCircuit:true }; if (s.startsWith('three/addons/')) return { url:new URL('./addons-stub.mjs', import.meta.url).href, shortCircuit:true }; return next(s,c); }

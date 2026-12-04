@@ -1,0 +1,25 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: #8fd3a0; font-family: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif; color: #fff; user-select: none; }
+#game, #game canvas { display: block; width: 100vw; height: 100vh; }
+.panel { background: #3a2a1ccc; border-radius: 14px; padding: 8px 14px; box-shadow: 0 3px 10px #0005; }
+#topLeft { position: fixed; top: 14px; left: 14px; display: flex; flex-direction: column; gap: 8px; min-width: 230px; }
+#cupCount { font-size: 30px; font-weight: 800; } #cupIcons { font-size: 18px; letter-spacing: 2px; filter: grayscale(1) opacity(.5); } #cupIcons .on { filter: none; }
+.lbl { font-size: 12px; opacity: .85; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 3px; display: flex; justify-content: space-between; }
+.bar { height: 12px; background: #0006; border-radius: 8px; overflow: hidden; } .bar > div { height: 100%; width: 0; border-radius: 8px; transition: width .2s; }
+#stFill { background: #5ec8ff; }
+#topRight { position: fixed; top: 14px; right: 14px; font-size: 24px; font-weight: 700; }
+#arrow { position: fixed; top: 96px; left: 50%; transform: translateX(-50%); text-align: center; opacity: 0; transition: opacity .25s; }
+#arrow.on { opacity: 1; } #arrowIcon { font-size: 44px; line-height: 1; color: #ff8fc7; text-shadow: 0 0 8px #fff9, 0 2px 6px #000a; display: inline-block; } #arrowDist { font-size: 15px; text-shadow: 0 2px 4px #000a; }
+#danger { position: fixed; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(ellipse at center, transparent 45%, #ff0000aa 100%); }
+#toast { position: fixed; bottom: 16%; left: 50%; transform: translateX(-50%); background: #3a2a1ce6; padding: 10px 22px; border-radius: 22px; font-size: 20px; opacity: 0; transition: opacity .25s; }
+#toast.show { opacity: 1; }
+#controls { position: fixed; left: 14px; bottom: 12px; font-size: 12.5px; line-height: 1.5; background: #0005; padding: 6px 12px; border-radius: 10px; }
+#overlay { position: fixed; inset: 0; display: none; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: #1d3a2bcc; padding: 24px; }
+#overlay.show { display: flex; } #overlay.bad { background: #4a1010cc; } #overlay.good { background: #14452acc; }
+#ovTitle { font-size: 54px; font-weight: 900; margin: 0 0 12px; letter-spacing: 2px; } #ovText { font-size: 20px; max-width: 700px; margin: 0 0 22px; line-height: 1.4; }
+#ovBtn { font: inherit; font-size: 20px; font-weight: 700; padding: 12px 30px; border: 0; border-radius: 30px; background: #ff8fc7; color: #4a1030; cursor: pointer; } #ovBtn:hover { background: #ffb0d8; }
+
+/* Escena de terror: barras de cine, destello rojo y fundido a negro; se oculta el HUD */
+#barTop, #barBot { position: fixed; left: 0; right: 0; height: 0; background: #000; pointer-events: none; z-index: 5; } #barTop { top: 0; } #barBot { bottom: 0; }
+#flash { position: fixed; inset: 0; background: #ff0000; opacity: 0; pointer-events: none; z-index: 6; mix-blend-mode: screen; }
+#blackout { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 7; }
+body.cine #topLeft, body.cine #topRight, body.cine #arrow, body.cine #toast, body.cine #controls, body.cine #danger { display: none; }

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Capi y los 7 Cupcakes – Three.js</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Three.js y GLTFLoader como modulos ES desde CDN (version fija). Ver README para usarlos en local. -->
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+                   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+  </script>
+</head>
+<body>
+  <div id="game"></div>
+  <div id="danger"></div>
+  <div id="barTop"></div><div id="barBot"></div><div id="flash"></div><div id="blackout"></div>
+  <div id="topLeft">
+    <div class="panel"><div class="lbl">Cupcakes</div><div id="cupCount">0 / 7</div><div id="cupIcons"></div></div>
+    <div class="panel"><div class="lbl"><span>Precisión del monstruo</span><span id="accPct">10 %</span></div><div class="bar"><div id="accFill"></div></div>
+      <div class="lbl" style="margin-top:8px"><span>Energía (Shift)</span></div><div class="bar"><div id="stFill" style="width:100%"></div></div></div>
+  </div>
+  <div id="topRight" class="panel">⏱ <span id="time">0:00</span></div>
+  <div id="arrow"><span id="arrowIcon">➤</span><div id="arrowDist"></div></div>
+  <div id="toast"></div>
+  <div id="controls">W A S D / flechas: mover · Shift: correr · Q / E o arrastrar el mouse: girar cámara · Esc: pausa · R: reiniciar</div>
+  <div id="overlay" class="show"><h1 id="ovTitle">CARGANDO…</h1><p id="ovText"></p><button id="ovBtn" style="display:none"></button></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
